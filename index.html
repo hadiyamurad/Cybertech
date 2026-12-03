@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberTech</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/desktop.css">
+    <link rel="stylesheet" href="css/windows.css">
+    <link rel="stylesheet" href="css/calculator.css">
+    <link rel="stylesheet" href="css/game.css">
+</head>
+
+<body>
+    <!-- Main crt frame -->
+    <div id="crt-screen" class="crt screen theme-teal pattern-ccuit scanlines-on flicker-on">
+
+        <!-- Desktop environment -->
+        <main id="desktop" class="desktop" aria-label="Cybertech">
+            <!-- css-constructed wallpaper grid/circuit layer -->
+            <div class="desktop-wallpaper" aria-hidden="true"></div>
+
+            <!-- desktop icon grid -->
+            <div id="desktop-icons" class="desktop-icons" role="lists"></div>
+
+            <!-- floating windows -->
+            <div id="windows-layer" class="windows-layer"></div>
+
+            <!-- start menu popup -->
+            <nav id="start-menu" class="start-menu hidden" aria-label="Start Menu">
+                <div class="start-menu-sidebar">
+                    <span class="start-sidebar-text">CyberTech</span>
+                </div>
+                <div id="start-menu-items" class="start-menu-items"></div>
+            </nav>
+            <!-- Taskbar -->
+            <footer id="task" class="taskbar">
+                <button id="start-btn" class="start-btn bavel-out" type="button" aria-expanded="false">
+                    <span class="start-logo" aria-hidden="true">
+                        <span class="sl-1"></span> <span class="sl-2"></span>
+                        <span class="sl-3"></span> <span class="sl-4"></span>
+                    </span>
+                    <span class="start-label">Start</span>
+                </button>
+
+                <div class="taskbar-divider" aia-hidden="true"></div>
+
+                <div id="taskbar-apps" class="taskbar-apps"></div>
+
+                <div class="taskbar-tray bavel-in">
+                    <span id="sys-status" class="sys-status" title="System Integrity">
+                        <span class="status-led led-ok"></span>
+                        <span class="status-text">SYS:OK</span>
+                    </span>
+                    <button id="tray-mute-btn" class="tray-btn" type="button" title="Toggle Sound (M)"
+                        aria-label="Toggle Sound">
+                        <span class="pixel-speaker" aria-hidden="true"></span>
+                    </button>
+                    <span id="taskbar-clock" class="taskbar-clock">12:00 AM</span>
+                </div>
+            </footer>
+        </main>
+
+        <!-- Full screen saver -->
+        <canvas id="screensaver-canvas" class="screensaver-canvas hidden" aria-label="screensaver-canvas"></canvas>
+
+        <!-- System fail -->
+        <div id="system-alert-overlay" class="system-alert-overlay hidden" aria-live="assertive">
+            <div class="system-failure-box">
+                <div class="sf-header">!! CRITICAL SYSTEM FALIURE !!</div>
+                <div class="sf-body">
+                    <p>KERNEL_FLAUT: 0x00CA94</p>
+                    <P>CONTAIMENT BREACH IN CALC.EXE</P>
+                    <P>DISINTEGRATING HARDWARE INTERFACE...</P>
+                </div>
+            </div>
+        </div>
+
+        <!-- Full-viewport pixel disintegration canvas -->
+         <canvas id="boot-overlay"></canvas>
+    </div>
+</body>
+
+</html>
