@@ -78,8 +78,106 @@
         </div>
 
         <!-- Full-viewport pixel disintegration canvas -->
-         <canvas id="boot-overlay"></canvas>
+        <canvas id="explosion-canvas" class="explosion-canvas hidden" aria-hidden="true"></canvas>
+
+        <!-- Terminal Boot Sequence Overlay -->
+        <section id="boot-overlay" class="boot-overlay" aria-live="polite">
+            <div class="boot-terminal">
+                <div class="boot-header">CAT-OS BIOS v9.40 //EMERGENCY SHELL </div>
+                <pre id="boot-log" class="boot-log"></pre>
+                <div class="boot-server-line">>&gt; <span class="terminal-cursor">_</span></div>
+
+            </div>
+        </section>
+
+        <!-- side scrolling -->
+        <section id="game-screen" class="game-screen hidden" aria aria-label="CAT.EXE">
+            <header class="game-hud">
+                <div class="hud-left">
+                    <span class="hud-brand">CAT.EXE</span>
+                    <span id="hud-sector" class="hud-sector">SECTOR 01</span>
+                </div>
+
+                <div class="hud-stats">
+                    <div class="hud-stat">
+                        <span class="hud-label">SCORE</span>
+                        <span id="hud-score" class="hud-value">00000</span>
+                    </div>
+
+                    <div class="hud-stat">
+                        <span class="hud-label">MICE</span>
+                        <span id="hud-score" class="hud-value">00</span>
+                    </div>
+
+                    <div class="hud-stat">
+                        <span class="hud-label">BEST</span>
+                        <span id="hud-score" class="hud-value">00000</span>
+                    </div>
+                </div>
+
+                <div class="hud-controls">
+                    <button id="game-pause-btn" class="hud-btn bevel-out" type="button" title="Pause (P)">PAUSE</button>
+                    <button id="game-mute-btn" class="hud-btn bevel-out" type="button"
+                        title="Mute / Unmute (M)">SFX:ON</button>
+                    <button id="game-exit-btn" class="hud-btn bevel-out" type="button"
+                        title="Return To Desktop">EXIT</button>
+                </div>
+            </header>
+
+            <div class="game-stage-wrap">
+                <canvas id="game-canvas" class="game-canvas" width="800" height="360"></canvas>
+            </div>
+            <!-- Touch prompt -->
+            <div id="game-hint" class="game-hint">SPACE / UP / TAP TO JUMP</div>
+
+            <!-- pause overlay -->
+            <div id="game-pause-overlay" class="game-overlay hidden">
+                <div class="overlay-card">
+                    <h2 class="overlay-title">SYSTEM PAUSED</h2>
+                    <p class="overlay-sub">CAT.EXE PROCESS SUSPENDED</p>
+                    <div class="overlay-actions">
+                        <button id="resume-btn" class="retro-action-btn" type="button">RESUME</button>
+                        <button id="pause-desktop-btn" class="retro-actio-btn secondary" type="button">DESKTOP</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- game over -->
+            <div id="game-over-overlay" class="game-overlay hidden">
+                <div class="overlay-card game-over-card">
+                    <h2 class="overlay-title danger">GAME OVER</h2>
+                    <p id="new-high-badge" class="new-high-badge hidden">NEW HIGH SCORE!</p>
+                    <div class="gameover-stats">
+                        <div class="go-row"><span>FINAL SCORE</span><strong id="go-score">0</strong></div>
+                        <div class="go-row"><span>MICE COLLECTED</span><strong id="go-mice">0</strong></div>
+                        <div class="go-row"><span>BEST SCORE</span><strong id="go-best">0</strong></div>
+                        <div class="overlay-actions">
+                            <button id="restart-btn" class="retro-action-btn" type="button">RESTART</button>
+                            <button id="go-desktop-btn" class="retro-action-btn secondary"
+                                type="button">DESKTOP</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- CRT Scanline & Vignette Layers -->
+        <div class="crt-scanlines" aria-hidden="true"></div>
+        <div class="crt-vignette" aria-hidden="true"></div>
     </div>
+ </div>
+
+ <!-- Scripts -->
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/puzzle.js"></script>
+  <script defer src="js/windows.js"></script>
+  <script defer src="js/desktop.js"></script>
+  <script defer src="js/calculator.js"></script>
+  <script defer src="js/particles.js"></script>
+  <script defer src="js/cat.js"></script>
+  <script defer src="js/obstacles.js"></script>
+  <script defer src="js/collectibles.js"></script>
+  <script defer src="js/game.js"></script>
+  <script defer src="js/main.js"></script>
 </body>
 
 </html>

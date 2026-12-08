@@ -1,0 +1,258 @@
+.desktop {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: var(--desktop-base, #0b3c3d);
+    overflow: hidden;
+}
+
+.desktop-wallpaper {
+    position: absolute;
+    inset: 0 0 38px 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(to right, var(--desktop-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--desktop-grid) 1px, transparent 1px),
+        radial-gradient(var(--desktop-dot) 1.5px, transparent 1.5px);
+    background-size: 32px 32px, 32px 32px, 16px 16px;
+}
+
+.desktop-wallpaper::before {
+    content: "CYBERTECH-OS 94 // TERMINAL READY";
+    position: absolute;
+    right: 18px;
+    bottom: 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.14);
+}
+
+.desktop-icons {
+    position: relative;
+    z-index: 5;
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(auto-fill, 92px);
+    grid-template-columns: 92px;
+    gap: 8px 6px;
+    padding: 14px 12px 52px;
+    height: calc(100% - 38px);
+    align-content: start;
+    justify-content: start;
+}
+
+.desktop-icons:hover .icon-art {
+    transform: translatey(-1px);
+}
+
+.desktop-icon.selected {
+    background: rgba(12, 77, 82, 0.72);
+    border: 1px dotted #9fffe0
+}
+
+.desktop-icon.selected .icon-label {
+    background: #0c4d52;
+    color: #ffffff;
+}
+
+.icon-label {
+    font-size: 12px;
+    line-height: 1.2;
+    padding: 1px 4px;
+    text-shadow: 1px 1px 0 #000000;
+    word-break: break-word;
+}
+
+.icon-art {
+    position: relative;
+    width: 42px;
+    height: 40px;
+    flex-shrink: 0;
+    transition: transform 0.08s steps(2);
+}
+
+.pix-folder {
+    position: relative;
+    width: 40px;
+    height: 34px;
+    margin: 4px auto 0;
+}
+
+.pix-folder::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 2px;
+    width: 16px;
+    height: 7px;
+    background: var(--fld-tab, #d69d2c);
+    border-top: 2px solid #1e1e1e;
+    border-left: 2px solid #1e1e1e;
+    border-right: 2px solid #1e1e1e;
+    box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* fps peeking */
+.pix-folder-paper {
+    position: absolute;
+    top: 3px;
+    left: 7px;
+    width: 26px;
+    height: 10px;
+    background: #f5f2e6;
+    border: 2px solid #1e1e1e;
+    box-shadow: inset 0 2px 0 #ffffff;
+}
+
+.pix-folder-body {
+    position: absolute;
+    top: 7px;
+    left: 0;
+    width: 40px;
+    height: 27px;
+    background: var(--fld-main, #f4c142);
+    border: 2px solid #1e1e1e;
+    box-shadow:
+        inset 2px 2px 0 var(--fld-hi, #ffe58f),
+        inset -2px -2px 0 var(--fld-lo, #c78b1b),
+        2px 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.pix-folder-badge {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    transform: translate(-50%, -50%);
+}
+
+.icon-documnets .pix-folder {
+    --fld-tab: #d99f2b;
+    --fld-main: #f6c445;
+    --fld-hi: #ffea9c;
+    --fld-lo: #cc8b18;
+}
+
+.icon-documents .pix-folder-badge {
+    width: 16px;
+    height: 10px;
+    background: #fff8de;
+    border: 1px solid #8c5c10;
+    box-shadow:
+        inset 0 3px 0 #d99f2b,
+        0 2px 0 rgba(0, 0, 0, 0.15);
+}
+
+.icon-games .pix-folder {
+    --fld-tab: #c86432;
+    --fld-main: #f08a4b;
+    --fld-hi: #ffc296;
+    --fld-lo: #ba5822;
+}
+
+.icon-games .pix-folder-badge {
+    width: 14px;
+    height: 6px;
+    background: #23282d;
+    box-shadow:
+        0 0 0 1px #111,
+        0 -3px 0 -2px #23282d,
+        0 3px 0 -2px #23232d;
+}
+
+.icon-games .pix-folder-badge::after {
+    content: "";
+    position: absolute;
+    width: 4px;
+    height: 12px;
+    left: 5px;
+    top: -3px;
+    background: #23282d;
+}
+
+.icon-system .pix-folder {
+    --fld-tab: #587f78;
+    --fld-main: #7fa89f;
+    --fld-hi: #b8bd3b;
+    --fld-lo: #4b7069;
+}
+
+.icon-system .pix-folder-badge {
+    width: 12px;
+    height: 12px;
+    background: #23232d;
+    border: 2px solid #d5f5eb;
+    box-shadow: 0 0 0 1px #1a2422;
+}
+
+.pix-computer {
+    position: relative;
+    width: 40px;
+    height: 38px;
+    margin: 0 auto;
+}
+
+.pix-moniter {
+    position: absolute;
+    top: 0;
+    left: 4px;
+    width: 32px;
+    height: 24px;
+    background: #d8d4c8;
+    border: 2px solid #1b1b1b;
+    box-shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #8a8679;
+}
+
+.pix-moniter-screen {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 14px;
+    background: #103b39;
+    border: 1px solid #1b1b1b;
+    box-shadow: inset 2px 2px 0 #26e68a;
+}
+
+.pix-moniter-base {
+    position: absolute;
+    top: 23px;
+    left: 14px;
+    width: 12px;
+    height: 4px;
+    background: #9f9b8e;
+    border-left: 2px solid #1b1b1b;
+    border-right: 2px solid #1b1b1b;
+}
+
+.pix-tower {
+    position: absolute;
+    bottom: 0;
+    left: 2px;
+    width: 36px;
+    height: 11px;
+    background: #cfcbb8;
+    border: 2px solid #1b1b1b;
+    box-shadow: inset 2px 2px 0 #fff, 2px 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.pix-tower::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 4px;
+    width: 10px;
+    height: 2px;
+    background: #303030;
+}
+
+.pix-tower::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    width: 3px;
+    height: 3px;
+    background: #38e85c;
+}
+

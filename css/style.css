@@ -1,0 +1,194 @@
+:root {
+    --bg-teal: #0b3c3d;
+    --bg-charcoal: #1b2024;
+    --bg--green: #0d2b1d;
+
+    --win-bg: #c6c3b8;
+    --win-bg-light: #dfddd3;
+    --win-border-hi: #ffffff;
+    --win-border-mid: #dfdfdf;
+    --win-border-lo: #807e76;
+    --win-border-dark: #343430;
+
+    --title-active: #0c4d52;
+    --title-active-2: #12696f;
+    --title-inactive: #7a7870;
+    --title-text: #f5f5ef;
+
+    --lcd-bg: #172817;
+    --lcd-bg-deep: #0f1c0f;
+    --lcd-text: #45ff62;
+    --lcd-dim: #246830;
+
+    --accent-green: #38e85c;
+    --accent-amber: #f0a830;
+    --accent-cyan: #38d6e8;
+    --accent-red: #c93b3b;
+
+    --font-ui: "MS Sans Serif", "Tohoma", "Segoe UI", Arial, sans-serif;
+    --font-mono: "Consolas", "Lucida Console", "Courier New" monospace;
+
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #070909;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    color: #141414;
+}
+
+.hidden{
+    display: none !important;
+}
+
+.bevel-out{
+    border-top: 2px solid var(--win-border-hi);
+    border-left: 2px solid var(--win-border-hi);
+    border-right: 2p solid var(--win-border-dark);
+    border-bottom: 2px solid var(--win-border-dark);
+    box-shadow:inset -1px -1px 0 var(--win-border-lo),
+    inset 1px 1px 0 var(--win-border-mid);
+}
+
+.bevel-in{
+    border-top: 2px solid var(--win-border-dark);
+    border-left: 2px solid var(--win-border-dark);
+    border-right: 2px solid var(--win-border-hi);
+    border-bottom: 2px solid var(--win-border-hi);
+    box-shadow: inset 1px 1px 0 var(--win-border-lo), inset -1px -1px 0 var(--win-border-mid);
+}
+
+.crt-screen{
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--bg-teal);
+    cursor: default;
+}
+
+.crt-screen.theme-teal{
+    --desktop-base: #0b3c3d;
+    --desktop-grid: rgba(56, 232, 92, 0.055);
+    --desktop-top: rgba(56, 214, 232, 0.08);
+}
+
+.crt-screen.theme-charcoal{
+    --desktop-base: #1b2024;
+    --desktop-grid: rgba(240, 168, 48, 0.05);
+    --desktop-dot: rgba(255, 255, 255, 0.05);
+}
+
+.crt-scanlines{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9000;
+    opacity: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.16) 3px,
+        rgba(0, 0, 0, 0.16) 4px
+    );
+    transition: opacity 0.2s ease;
+}
+
+.crt-screen.scanlines-on .crtscanlines {
+    opacity: 1;
+}
+
+.crt-vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9001;
+    box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes crtFlicker {
+    0%, 100% { opacity: 1; }
+    48% {opacity: 0.992;}
+    50% {opacity: 0.978;}
+    52% {opacity: 0.995;}
+    85% {opacity: 0.986;}
+}
+
+.crt-screen.flicker-on .desktop, 
+.crt-screen.flicker-on.game-screen {
+    animation: crtFlicker 6s infinite;
+}
+
+/* global */
+@keyframes screenGlitch {
+    0% { transform: translate(0, 0); filter: none; }
+    20% {transform: translate(-3px, 1px); filter: hue-rotate(25deg) contrast(1.2); }
+    40% { transform: translate(3px, -2px); filter: saturate(1.6); }
+    60% { transform: translate(-2px, 2px); filter: invert(0.08) }
+    80% { transform: translate(2px, -1px); filter: constrast(1.3); }
+    100% { transform: translate(0,0); filter: none; }
+}
+
+.crt-screen.screen-glitch {
+    animation: screenGlitch 0.14s steps(2) infinite;
+}
+
+.crt-screen.screen-flash::after{
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(210, 255, 225, 0.85);
+    z-index: 9500;
+    pointer-events: none;
+    animation: flashFade 0.55s ease-out forwards;
+}
+
+@keyframes flashFade{
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+::-webkit-scrollbar{
+    width: 15px;
+    height: 15px;
+}
+
+::-webkit-scrollbar-track{
+    background: #b5b2a6;
+    border-left: 1px solid var(--win-border-lo);
+}
+
+::-webkit-scrollbqar-thumb {
+    background: var(--win-bg);
+    border-top: 2px solid var(--win-border-hi);
+    border-left: 2px solid var(--win-border-hi);
+    border-right: 2px solid var(--win-border-darker);
+    border-bottom: 2px solid var(--win-border-dark);
+}
+
+button{
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible{
+    outline: 1px dotted #111;
+    outline-offset: -3px;
+}
