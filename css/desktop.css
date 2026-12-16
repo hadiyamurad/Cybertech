@@ -126,7 +126,7 @@
     transform: translate(-50%, -50%);
 }
 
-.icon-documnets .pix-folder {
+.icon-documents .pix-folder {
     --fld-tab: #d99f2b;
     --fld-main: #f6c445;
     --fld-hi: #ffea9c;
@@ -192,7 +192,7 @@
     margin: 0 auto;
 }
 
-.pix-moniter {
+.pix-monitor {
     position: absolute;
     top: 0;
     left: 4px;
@@ -203,7 +203,7 @@
     box-shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #8a8679;
 }
 
-.pix-moniter-screen {
+.pix-monitor-screen {
     position: absolute;
     top: 3px;
     left: 3px;
@@ -214,7 +214,7 @@
     box-shadow: inset 2px 2px 0 #26e68a;
 }
 
-.pix-moniter-base {
+.pix-monitor-base {
     position: absolute;
     top: 23px;
     left: 14px;
@@ -256,3 +256,200 @@
     background: #38e85c;
 }
 
+/* Recyle bin */
+
+.pix-bin{
+    position: relative;
+    width: 32px;
+    height: 36px;
+    margin: 2px auto 0;
+}
+
+.pix-bin-lid{
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 28px;
+    height: 5px;
+    background: #d2d4ce;
+    border: 2px solid #1d1d1d;
+}
+
+.pix-bin-lid::before{
+    content: "";
+    position:absolute;
+    top: -4px;
+    left: 7px;
+    width: 10px;
+    height: 4px;
+    background: #b8bab2;
+    border: 2px solid #1d1d1d;
+    border-bottom: none;
+} 
+
+.pix-bin-body{
+    position: absolute;
+    top: 7px;
+    left: 4px;
+    width: 24px;
+    height: 27px;
+    background: repeating-linear-gradient(
+        to right,
+        #b6bcb8 0px,
+        #b6bcb8 3px,
+        #6c7470 3px,
+        #6c7470 5px
+    );
+    border: 2px solid #1d1d1d;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.pix-music {
+    position: relative;
+    width: 38px;
+    height: 34px;
+    margin: 3px auto 0;
+    background: #4e5663;
+    border: 2px solid #1a1a1a;
+    box-shadow: inset 2px 2px 0 #7e8796;
+}
+
+.pix-music::before{
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 7px;
+    width: 20px;
+    height: 5px;
+    border: 2px solid #1a1a1a;
+    border-bottom: none;
+    background: #8791a0;
+}
+
+.pix-music-spk{
+    position:absolute;
+    bottom: 4px;
+    width: 10px;
+    height: 10px;
+    background: #1b2228;
+    border: 2px solid #cfd6df;
+}
+
+.pix-music-spk.left{left: 3px;}
+.pix-music-spk.right{right: 3px}
+
+.pix-music-eq{
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 26px;
+    height: 7px;
+    background: #152b1a;
+    border: 1px solid #111;
+    box-shadow: inset 6px 0 0 #38e85c, inset 14px 0 0 #f0a830;
+}
+
+/* cal */
+
+.pix-calc {
+    position: relative;
+    width: 30px;
+    height: 38px;
+    margin: 1px auto 0;
+    background: #b9b5a6;
+    border: 2px solid #1a1a1a;
+    box-shadow: 
+    inset 2px 2px 0 #ece9dc,
+    inset -2px -2px 0 #7b776b,
+    2px 2px 0 rgba(0, 0, 0, 0.4);
+}
+
+.pix-calc-lcd {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 18px;
+    height: 8px;
+    background: #162b17;
+    border: 1px solid #1a1a1a;
+    box-shadow: inset -4px 0 0 #45ff62;
+}
+
+.pix-calc-keys {
+    position: absolute;
+    top: 15px;
+    left: 4px;
+    width: 18px;
+    height: 16px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+}
+
+.pix-calc-keys span{
+    background: #47494d;
+    border-bottom: 1px solid #1f2022;
+}
+
+.pix-calc-keys span.acc{
+    background: #cf6b35;
+}
+
+/* control panel */
+.pix-panel {
+    position: relative;
+    width: 38px;
+    height: 34px;
+    margin: 3px auto 0;
+    background: #c7c3b7;
+    border: 2px solid #1b1b1b;
+    box-shadow: 
+    inset 2px 2px 0 #fff, 
+    inset -2px -2px 0 #7a776d,
+    2px 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.pix-slider{
+    position: absolute;
+    left: 5px;
+    width: 24px;
+    height: 5px;
+    background: #2f3336;
+}
+
+.pix-slider.s1{ top: 6px;}
+.pix-slider.s2{ top: 14px;}
+.pix-slider.s3{ top: 22px;}
+
+.pix-slider::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    width: 7px;
+    height: 9px;
+    background: #38d6e8;
+    border: 1px solid #111;
+}
+
+.pix-slider.s1::after{ left: 4px; background: #38e85c; }
+.pix-slider.s2::after{ left: 4px; background: #38e85c; }
+.pix-slider.s3::after{ left: 4px; background: #38e85c; }
+
+.taskbar{
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 38px;
+    bottom: 0px;
+    background: var(--win-bg);
+    border-top: 2px solid var(--win-border-hi);
+    display: flex;
+    align-items: center;
+    padding: 3px 5px;
+    gap: 6px;
+    z-index: 400;
+}
+
+.start-btn{
+    display: inline-flex;
+}
