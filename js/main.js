@@ -1,7 +1,7 @@
 (function (global){
     "use strict";
 
-    const CatExe = (global.CatExe = global. CatEXE || {});
+    const CatExe = (global.CatExe = global.CatExe || {});
 
     const GAME_STATES = {
         DESKTOP: "desktop",
@@ -38,7 +38,7 @@
 
             CatExe.Audio.stopMusic();
             CatExe.Particles.runSequence(chassisE1, () => {
-                CatExe.game.start();
+                CatExe.Game.start();
             });
         },
 
@@ -46,7 +46,7 @@
             const windowsLayer = document.getElementById("windows-layer");
             const taskbarApps = document.getElementById("taskbar-apps");
 
-            CatExe.WindowManager.init(windowsLayer, taskbarApps);
+            // CatExe.WindowManager.init(windowsLayer, taskbarApps);
             CatExe.Desktop.init();
             CatExe.Particles.init();
             CatExe.Game.init();
@@ -66,7 +66,7 @@
  CatExe.App = App;
 
  document.addEventListener("DOMContentLoaded", () => {
-
+ App.init();
  });
 
 })(window);

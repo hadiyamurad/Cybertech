@@ -7,14 +7,14 @@
     <title>CyberTech</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/desktop.css">
-    <link rel="stylesheet" href="css/windows.css">
+    <!-- <link rel="stylesheet" href="css/windows.css">
     <link rel="stylesheet" href="css/calculator.css">
-    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/game.css"> -->
 </head>
 
 <body>
     <!-- Main crt frame -->
-    <div id="crt-screen" class="crt screen theme-teal pattern-ccuit scanlines-on flicker-on">
+    <div id="crt-screen" class="crt-screen theme-teal pattern-ccuit scanlines-on flicker-on">
 
         <!-- Desktop environment -->
         <main id="desktop" class="desktop" aria-label="Cybertech">
@@ -36,7 +36,7 @@
             </nav>
             <!-- Taskbar -->
             <footer id="task" class="taskbar">
-                <button id="start-btn" class="start-btn bavel-out" type="button" aria-expanded="false">
+                <button id="start-btn" class="start-btn bevel-out" type="button" aria-expanded="false">
                     <span class="start-logo" aria-hidden="true">
                         <span class="sl-1"></span> <span class="sl-2"></span>
                         <span class="sl-3"></span> <span class="sl-4"></span>
@@ -44,11 +44,11 @@
                     <span class="start-label">Start</span>
                 </button>
 
-                <div class="taskbar-divider" aia-hidden="true"></div>
+                <div class="taskbar-divider" aria-hidden="true"></div>
 
                 <div id="taskbar-apps" class="taskbar-apps"></div>
 
-                <div class="taskbar-tray bavel-in">
+                <div class="taskbar-tray bevel-in">
                     <span id="sys-status" class="sys-status" title="System Integrity">
                         <span class="status-led led-ok"></span>
                         <span class="status-text">SYS:OK</span>
@@ -81,7 +81,7 @@
         <canvas id="explosion-canvas" class="explosion-canvas hidden" aria-hidden="true"></canvas>
 
         <!-- Terminal Boot Sequence Overlay -->
-        <section id="boot-overlay" class="boot-overlay" aria-live="polite">
+        <section id="boot-overlay" class="boot-overlay hidden" aria-live="polite">
             <div class="boot-terminal">
                 <div class="boot-header">CAT-OS BIOS v9.40 //EMERGENCY SHELL </div>
                 <pre id="boot-log" class="boot-log"></pre>
@@ -91,7 +91,7 @@
         </section>
 
         <!-- side scrolling -->
-        <section id="game-screen" class="game-screen hidden" aria aria-label="CAT.EXE">
+        <section id="game-screen" class="game-screen hidden" aria-label="CAT.EXE">
             <header class="game-hud">
                 <div class="hud-left">
                     <span class="hud-brand">CAT.EXE</span>
@@ -167,17 +167,20 @@
  </div>
 
  <!-- Scripts -->
+  <script>window.CatExe=Object.assign(window.CatExe||{},{WindowManager:{init(){},open(o){alert(o.title)}},Particles:{init(){},runSequence(_,cb){cb&&cb()}},Game:{init(){},start(){}}});</script>
   <script defer src="js/audio.js"></script>
-  <script defer src="js/puzzle.js"></script>
-  <script defer src="js/windows.js"></script>
+  <!-- <script defer src="js/puzzle.js"></script>
+  <script defer src="js/windows.js"></script> -->
+  
   <script defer src="js/desktop.js"></script>
-  <script defer src="js/calculator.js"></script>
+  <!-- <script defer src="js/calculator.js"></script>
   <script defer src="js/particles.js"></script>
   <script defer src="js/cat.js"></script>
   <script defer src="js/obstacles.js"></script>
   <script defer src="js/collectibles.js"></script>
-  <script defer src="js/game.js"></script>
+  <script defer src="js/game.js"></script>  -->
   <script defer src="js/main.js"></script>
+  
 </body>
 
 </html>

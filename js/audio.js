@@ -48,7 +48,7 @@
         if (!canPlay()) return;
         const ac = ctx;
         const now = ac.currentTime + delay;
-        const osc = ac.createdOscillator();
+        const osc = ac.createOscillator();
         const gain = ac.createGain();
 
         osc.type = type;
@@ -71,16 +71,16 @@
         if (!canPlay()) return;
         const ac = ctx;
         const sampleCount = Math.max(1, Math.floor(ac.sampleRate * duration));
-        const buffer = ac.createdBuffer(1, sampleCount, ac.sampleRate);
-        const date = buffer.getChannelData(0);
+        const buffer = ac.createBuffer(1, sampleCount, ac.sampleRate);
+        const data = buffer.getChannelData(0);
         for (let i = 0; i < sampleCount; i++) {
-            data[i] - (Math.random() * 2 - 1) * (1 - i / sampleCount);
+            data[i] = (Math.random() * 2 - 1) * (1 - i / sampleCount);
         }
 
-        const src = ac.createBufferSources();
+        const src = ac.createBufferSource();
         src.buffer = buffer;
 
-        const filter = ac.createdBiquadFilter();
+        const filter = ac.createBiquadFilter();
         filter.type = "bandpass";
         filter.frequency.value = filterFreq;
 
@@ -98,17 +98,17 @@
     const SoundEngine = {
         unlock,
 
-        isMusted() {
+        isMuted() {
             return muted;
         },
 
         setMuted(nextMuted) {
-            muted = Boolen(nextMuted);
+            muted = Boolean(nextMuted);
             localStorage.setItem(MUTE_KEY, muted ? "1" : "0");
             if (muted) {
                 this.stopMusic();
             }
-            muteListeaners.forEach((cb) => cb(muted));
+            muteListeners.forEach((cb) => cb(muted));
         },
 
         toggleMute() {
@@ -128,13 +128,13 @@
         },
 
         playOpen() {
-            playTone(440, 0.055, "sqaure", 0.05, 660, 0);
+            playTone(440, 0.055, "square", 0.05, 660, 0);
             playTone(660, 0.07, "square", 0.05, 880, 0.045);
         },
 
         playClose() {
             playTone(580, 0.05, "square", 0.045, 360, 0);
-            playTime(360, 0.06, "triangle", 0.045, 220, 0.04);
+            playTone(360, 0.06, "triangle", 0.045, 220, 0.04);
         },
 
         playMinimize() {
@@ -166,7 +166,7 @@
         playStartup() {
             playTone(140, 0.18, "sawtooth", 0.05, 520, 0);
             playTone(523.25, 0.1, "square", 0.05, null, 0.18);
-            playTone(659.25, 0.1, "sqaure", 0.05, null, 0.28);
+            playTone(659.25, 0.1, "square", 0.05, null, 0.28);
             playTone(783.99, 0.16, "square", 0.06, null, 0.38);
         },
 
@@ -223,7 +223,7 @@
                 if (!musicPlaying || muted) return;
                 const idx = musicStep % melody.length;
                 playTone(melody[idx], 0.14, "square", 0.035);
-                playTone(base[idx], 0.16, "triangle", 0.045);
+                playTone(bass[idx], 0.16, "triangle", 0.045);
                 if (typeof onBeat === "function") onBeat(idx);
                 musicStep += 1;
             }, 210);
